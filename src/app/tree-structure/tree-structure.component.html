@@ -1,0 +1,29 @@
+<div class="tree-container">
+    @if (getRootNode() !== null) {
+      <ul class="root-list">
+        <li class="root-node">
+          {{ getRootNode() }}
+          @if (getRootNode() !== null && getChildNodes(getRootNode()!).length > 0) {
+            <ul>
+              @for (child of getChildNodes(getRootNode()!); track child) {
+                <ng-container *ngTemplateOutlet="renderNode; context: { node: child }"></ng-container>
+              }
+            </ul>
+          }
+        </li>
+      </ul>
+    }
+  
+    <ng-template #renderNode let-node="node">
+      <li>
+        {{ node }}
+        @if (getChildNodes(node).length > 0) {
+          <ul>
+            @for (child of getChildNodes(node); track child) {
+              <ng-container *ngTemplateOutlet="renderNode; context: { node: child }"></ng-container>
+            }
+          </ul>
+        }
+      </li>
+    </ng-template>
+  </div>
